@@ -1,5 +1,15 @@
-import Link from "next/link"
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram } from "lucide-react"
+"use client";
+
+import {
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  Phone,
+  Twitter,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -8,14 +18,22 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* معلومات الشركة */}
           <div>
-            <div className="bg-green-700 text-white px-4 py-2 rounded-lg inline-block mb-4">
-              <h3 className="text-lg font-bold">تاج السالم</h3>
-              <p className="text-xs opacity-90">للتجارة</p>
+            <div className=" text-white px-4 py-2 rounded-lg inline-block mb-4">
+              <Link href="/" className="flex items-center">
+                <Image
+                  src="/logo.png"
+                  alt="ماكس السالم"
+                  width={180}
+                  height={180}
+                  className="rounded-md object-cover"
+                />
+              </Link>
             </div>
             <p className="text-gray-300 mb-4">
-              شركة ذات مسؤولية محدودة متخصصة في تجارة أجهزة الحاسب الآلي ومستلزماتها في المملكة العربية السعودية.
+              شركة ذات مسؤولية محدودة متخصصة في تجارة أجهزة الحاسب الآلي
+              ومستلزماتها في المملكة العربية السعودية.
             </p>
-            <div className="flex space-x-reverse space-x-4">
+            <div className="flex items-center gap-2">
               <a href="#" className="text-gray-300 hover:text-white">
                 <Facebook className="w-5 h-5" />
               </a>
@@ -38,7 +56,10 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="text-gray-300 hover:text-white">
+                <Link
+                  href="/products"
+                  className="text-gray-300 hover:text-white"
+                >
                   المنتجات
                 </Link>
               </li>
@@ -48,7 +69,10 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-300 hover:text-white">
+                <Link
+                  href="/contact"
+                  className="text-gray-300 hover:text-white"
+                >
                   اتصل بنا
                 </Link>
               </li>
@@ -60,12 +84,18 @@ export default function Footer() {
             <h4 className="text-lg font-bold mb-4">السياسات</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/privacy-policy" className="text-gray-300 hover:text-white">
+                <Link
+                  href="/privacy-policy"
+                  className="text-gray-300 hover:text-white"
+                >
                   سياسة الخصوصية
                 </Link>
               </li>
               <li>
-                <Link href="/return-policy" className="text-gray-300 hover:text-white">
+                <Link
+                  href="/return-policy"
+                  className="text-gray-300 hover:text-white"
+                >
                   سياسة الإرجاع والاستبدال
                 </Link>
               </li>
@@ -75,7 +105,10 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/shipping-policy" className="text-gray-300 hover:text-white">
+                <Link
+                  href="/shipping-policy"
+                  className="text-gray-300 hover:text-white"
+                >
                   سياسة الشحن والتوصيل
                 </Link>
               </li>
@@ -113,16 +146,18 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-400">
             <div>
               <p>السجل التجاري: 1010165065</p>
-              <p>الرقم الضريبي: 7018052907</p>
               <p>شركة ذات مسؤولية محدودة</p>
             </div>
             <div className="md:text-left">
-              <p>© 2024 تاج السالم للتجارة. جميع الحقوق محفوظة.</p>
-              <p>تأسست عام 2014</p>
+              <p>
+                تاج السالم للتجارة. جميع الحقوق محفوظة. ©{" "}
+                {new Date().getFullYear()}
+              </p>
+              <p>تأسست عام 2025</p>
             </div>
           </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }

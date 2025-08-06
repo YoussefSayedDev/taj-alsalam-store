@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Menu, Phone, ShoppingCart, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -34,10 +35,13 @@ export default function Header() {
         <div className="flex justify-between items-center">
           {/* اللوجو */}
           <Link href="/" className="flex items-center">
-            <div className="bg-green-700 text-white px-4 py-2 rounded-lg">
-              <h1 className="text-xl font-bold">تاج السالم</h1>
-              <p className="text-xs opacity-90">للتجارة</p>
-            </div>
+            <Image
+              src="/logo.png"
+              alt="ماكس السالم"
+              width={180}
+              height={180}
+              className="rounded-md object-cover"
+            />
           </Link>
 
           {/* التنقل للشاشات الكبيرة */}
